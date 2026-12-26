@@ -2109,6 +2109,7 @@ let lastKnown=0, offAt=null, flipped=false, selected=null;
 
 /* ---------- three scene ---------- */
 const T=THREE, cv=$('c'), stage=$('stage');
+try{const g=document.createElement('canvas');if(!(g.getContext('webgl2')||g.getContext('webgl')))throw 0}catch(e){const l=document.getElementById('load');l.textContent='Trình duyệt này không hiện được hình 3D. Hãy mở link bằng Chrome hoặc Safari.';l.style.cssText+=';padding:0 32px;text-align:center;line-height:1.5'}
 const R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
 R.setPixelRatio(Math.min(devicePixelRatio,2));
 R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
@@ -3110,7 +3111,7 @@ function full(){net.knock=null;setHash('');sayCard('full','Phòng này đã đ�
 /* someone followed a link to a room */
 function knockAt(token){if(!window.crypto||!crypto.subtle){sayCard('knock','Chưa vào được phòng','Hãy mở trang này bằng địa chỉ bắt đầu bằng https.',[['Đã hiểu',null]]);return}net.knock={token,t0:performance.now(),own:games().filter(g=>g.token===token).sort((a,b)=>a.r<b.r?1:-1)};duKind='net';useLine(token);toast('Đang vào phòng…')}
 function knock(){const K=net.knock,L=net.line;if(!K||!L||L.token!==K.token||busy||(match&&match.kind==='net'))return;const now=performance.now();
- if(!L.first){if(!K.slow&&now-K.t0>13000){K.slow=1;sayCard('knock','Chưa nối được mạng','Trang vẫn đang thử tiếp. Bạn kiểm tra mạng, hoặc thử bật hay tắt VPN rồi tải lại trang.',[['Tải lại trang',()=>location.reload()],['Để sau',null]])}return}
+ if(!L.first){if(!K.slow&&now-K.t0>13000){K.slow=1;sayCard('knock','Chưa nối được mạng','Trang vẫn đang thử tiếp. Bạn kiểm tra mạng, hoặc thử bật hay tắt VPN rồi tải lại trang.',[['Tải lại trang',()=>location.reload()],['Kiểm tra mạng',()=>location.href='kiem-tra.html']])}return}
  if(K.own.length){if(now-L.first<2500)return;const s=K.own.find(g=>!alive(L.notes.get(g.uid)));K.own=[];if(s){hideCard();resumeSeat(s);return}}
  const h=net.recs.get(K.token.slice(0,4)+'h');
  if(!h){if(sayKey==='inv'){sayCard('knock','Phòng này đã đóng','Hãy nhờ bạn của bạn tạo phòng mới và gửi link khác.',[['Đã hiểu',()=>{net.knock=null;setHash('')}]]);return}if(!K.none&&!K.asked&&now-L.first>9000){K.none=1;sayCard('knock','Chưa thấy chủ phòng','Có thể phòng đã đóng, hoặc người đó đang mất mạng. Trang này vẫn chờ, họ có mặt là lời mời sẽ hiện.',[['Đã hiểu',null]])}return}

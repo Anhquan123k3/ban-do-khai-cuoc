@@ -16,7 +16,7 @@ Ai lỡ đóng trang thì mở lại đúng link đó trên cùng trình duyệt
 
 GitHub chỉ phát trang web. Nước đi đi qua các trạm chuyển tin MQTT công cộng, miễn phí (EMQX, HiveMQ, Eclipse, Mosquitto). Trang nối nhiều trạm cùng lúc, một trạm hỏng thì trạm khác vẫn chạy. Nội dung được mã hóa bằng khóa nằm trong link, nên người khác ở trạm không đọc được.
 
-Các trạm này không cam kết luôn hoạt động. Muốn đổi trạm, sửa dòng bắt đầu bằng `const HUBS=` trong `index.html`.
+Các trạm này không cam kết luôn hoạt động. Khi khó kết nối, mở https://anhquan123k3.github.io/ban-do-khai-cuoc/kiem-tra.html để xem mạng của bạn dùng được trạm nào. Muốn đổi trạm, sửa dòng bắt đầu bằng `const HUBS=` trong `index.html`.
 
 ## Nguồn
 
